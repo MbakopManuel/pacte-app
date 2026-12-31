@@ -3,90 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pacte : tenir ses push-ups en équipe</title>
+<title>Pacte : vos push-ups, en équipe</title>
 <meta name="description" content="Le téléphone compte vos push-ups avec sa caméra, et la série avance les jours où toute l'équipe a réussi.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#07090F">
-<meta property="og:title" content="Tu es invité dans un pacte">
-<meta property="og:description" content="Installe l'application, puis rejoins l'équipe.">
-<meta property="og:image" content="https://mbakopmanuel.github.io/pacte-app/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Votre équipe n'attend que vous">
+<meta property="og:description" content="Installez Pacte et rejoignez le pacte : vos push-ups comptés par la caméra, la série tenue ensemble.">
+<meta property="og:image" content="https://mbakopmanuel.github.io/pacte-app/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<style>
-@font-face { font-family: Saira; font-weight: 400; src: url(Saira_400Regular.ttf); font-display: swap; }
-@font-face { font-family: Saira; font-weight: 600; src: url(Saira_600SemiBold.ttf); font-display: swap; }
-@font-face { font-family: Chiffres; font-weight: 600; src: url(SairaExtraCondensed_600SemiBold.ttf); font-display: swap; }
-* { box-sizing: border-box; margin: 0; }
-body { background: #07090F; color: #EDF1FA; font: 400 17px/26px Saira, system-ui, sans-serif; }
-main { max-width: 480px; margin: 0 auto; padding: 32px 24px 56px; display: grid; gap: 28px; overflow: hidden; }
-h1 { font-size: 34px; line-height: 42px; font-weight: 600; text-wrap: balance; }
-h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
-p, li { color: #9AA6BF; }
-.wave { display: block; width: calc(100% + 48px); margin: 0 -24px; }
-.code { font: 600 76px/80px Chiffres, sans-serif; letter-spacing: 3px; white-space: nowrap; }
-.code b { font-weight: 600; color: #7F9BFF; }
-section { display: grid; gap: 12px; }
-.button { display: block; width: 100%; min-height: 60px; padding: 16px; border: 0; border-radius: 18px; background: #EDF1FA; color: #07090F; font: 600 19px/28px Saira, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
-.quiet { background: #273149; color: #EDF1FA; }
-.button:active { opacity: .85; }
-:focus-visible { outline: 3px solid #7F9BFF; outline-offset: 3px; }
-ol { padding-left: 24px; display: grid; gap: 6px; }
-.note { padding: 18px; border-radius: 18px; background: #161D2D; color: #EDF1FA; }
-[hidden] { display: none !important; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="top"><span>Pacte</span><span class="digits" id="code" hidden></span></header>
 <main>
-  <h1 id="title">Tenir ses push-ups en équipe</h1>
-  <svg class="wave" viewBox="0 0 400 160" aria-hidden="true"><path d="M0.0 4.0L3.0 4.5L5.9 5.2L8.9 6.5L11.9 8.3L14.8 10.7L17.8 13.8L20.7 18.1L23.7 23.2L26.7 28.6L29.6 34.1L32.6 39.8L35.6 45.8L38.5 52.0L41.5 58.5L44.4 65.5L47.4 73.2L50.4 81.5L53.3 90.1L56.3 99.6L59.3 109.3L62.2 117.2L65.2 123.2L68.1 126.4L71.1 127.0L74.1 120.3L77.0 109.1L80.0 97.5L83.0 86.0L85.9 74.0L88.9 63.0L91.9 53.8L94.8 45.6L97.8 38.4L100.7 32.3L103.7 27.1L106.7 22.4L109.6 18.2L112.6 14.5L115.6 11.4L118.5 8.8L121.5 6.7L124.4 5.2L127.4 4.4L130.4 4.1L133.3 4.0L136.3 4.5L139.3 5.3L142.2 6.8L145.2 8.8L148.1 11.5L151.1 15.0L154.1 19.8L157.0 25.6L160.0 31.6L163.0 37.7L165.9 44.2L168.9 50.9L171.9 57.9L174.8 65.1L177.8 73.0L180.7 81.7L183.7 91.0L186.7 100.6L189.6 111.2L192.6 122.2L195.6 131.0L198.5 137.7L201.5 141.3L204.4 142.0L207.4 134.4L210.4 122.0L213.3 108.9L216.3 96.0L219.3 82.5L222.2 70.2L225.2 59.9L228.1 50.7L231.1 42.6L234.1 35.7L237.0 29.9L240.0 24.7L243.0 19.9L245.9 15.8L248.9 12.3L251.9 9.4L254.8 7.1L257.8 5.4L260.7 4.5L263.7 4.2L266.7 4.0L269.6 4.6L272.6 5.4L275.6 7.0L278.5 9.2L281.5 12.1L284.4 16.0L287.4 21.2L290.4 27.4L293.3 34.0L296.3 40.7L299.3 47.7L302.2 55.0L305.2 62.6L308.1 70.4L311.1 79.0L314.1 88.4L317.0 98.6L320.0 109.0L323.0 120.6L325.9 132.4L328.9 142.0L331.9 149.3L334.8 153.3L337.8 154.0L340.7 145.8L343.7 132.2L346.7 118.0L349.6 104.0L352.6 89.3L355.6 76.0L358.5 64.7L361.5 54.8L364.4 46.0L367.4 38.5L370.4 32.2L373.3 26.5L376.3 21.3L379.3 16.8L382.2 13.0L385.2 9.8L388.1 7.3L391.1 5.5L394.1 4.5L397.0 4.2L400.0 4.0" fill="none" stroke="#7F9BFF" stroke-width="5" stroke-linejoin="round"/></svg>
-  <p>Le téléphone compte vos push-ups avec sa caméra. La série avance les jours où toute l'équipe a réussi. Aucune image ne quitte le téléphone.</p>
-  <section id="invite" hidden>
-    <h2>Votre code d'invitation</h2>
-    <div class="code" id="code"></div>
+  <section class="hero">
+    <div class="hero-text"><h1 id="title">Vos <span class="nowrap">push-ups</span> comptés, sans les mains</h1></div>
+    <div class="stage" role="img" aria-label="Une silhouette fait des push-ups, comptés un par un jusqu'à 10.">
+      <div class="count"><span class="digits" id="count">0</span><span id="state">push-up</span></div>
+      <svg class="figure" viewBox="0 0 400 200">
+        <path id="deep" d="M0 138H400" stroke="#FF9A5C" stroke-width="1.5" stroke-dasharray="3 7" opacity=".8"/>
+        <path id="glow" fill="none" stroke="#7F9BFF" stroke-opacity=".2" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="body" fill="none" stroke="#EDF1FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="arm" fill="none" stroke="#EDF1FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="joints" fill="#07090F" stroke="#7F9BFF" stroke-width="3"></g>
+      </svg>
+      <svg class="live" viewBox="0 0 1000 74" preserveAspectRatio="none">
+        <path id="todo" stroke="#9AA6BF" stroke-width="2" stroke-dasharray="22 10" fill="none" vector-effect="non-scaling-stroke"/>
+        <path id="done" stroke="#7F9BFF" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+    <div class="act">
+      <a class="button" id="get" href="pacte.apk" download="pacte.apk">Installer Pacte</a>
+      <a class="link" id="have" hidden>J'ai déjà l'application</a>
+      <p id="missing" class="warn" hidden>Pacte n'est pas encore installé sur ce téléphone. Installez-le, puis revenez toucher « J'ai déjà l'application ».</p>
+      <p id="other" hidden></p>
+      <div class="qr" id="qr" hidden></div>
+      <p>Posez le téléphone devant vous : sa caméra compte, sa voix vous guide. Aucune image ne quitte le téléphone.</p>
+    </div>
   </section>
-  <p class="note" id="other" hidden></p>
-  <section id="install">
-    <h2>Installer Pacte</h2>
-    <a class="button" href="pacte.apk" download="pacte.apk">Télécharger l'application</a>
-    <p>Environ 70 Mo : préférez le Wi-Fi.</p>
+
+  <section class="team">
+    <div style="display:grid;gap:16px">
+      <h2>Un jour compte quand tout le monde a réussi</h2>
+      <p>De 2 à 10 personnes, chacune avec son propre objectif. Ici, Awa et Karim ont terminé. Il ne manque que vous.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><b>Awa</b><span class="digits">12 / 10</span><svg viewBox="0 0 600 34" preserveAspectRatio="none" data-reps="12"></svg></div>
+      <div class="row"><b>Karim</b><span class="digits">8 / 8</span><svg viewBox="0 0 600 34" preserveAspectRatio="none" data-reps="8"></svg></div>
+      <div class="row" id="you"><b>Vous</b><span class="digits" id="mine">0 / 10</span><svg viewBox="0 0 600 34" preserveAspectRatio="none" data-reps="10" data-todo></svg></div>
+    </div>
+    <div style="display:grid;gap:24px;justify-items:start">
+      <div class="days" aria-live="polite"><span class="digits" id="days">6</span><span>jours tenus<br>ensemble</span></div>
+      <button class="button quiet" id="play" type="button">Faire vos 10 push-ups</button>
+    </div>
+  </section>
+
+  <section class="screens">
+    <h2>Une séance tient en trois gestes</h2>
+    <div class="strip" tabindex="0" aria-label="Écrans de l'application">
+      <figure><img src="ecran-seance.jpg" width="780" height="1688" alt="Écran de séance : 3 push-ups comptés, le corps suivi par la caméra." loading="lazy"><figcaption><strong>Posez, descendez</strong>Le compte démarre seul et se lit de loin.</figcaption></figure>
+      <figure><img src="ecran-objectif.jpg" width="780" height="1688" alt="Écran de fin : objectif tenu." loading="lazy"><figcaption><strong>Tenez l'objectif</strong>Il monte un peu après chaque jour réussi, en une ou plusieurs séries.</figcaption></figure>
+      <figure><img src="ecran-equipe.jpg" width="780" height="1688" alt="Écran du pacte : les jours tenus et la progression de chacun." loading="lazy"><figcaption><strong>Retrouvez l'équipe</strong>Encouragez, vérifiez une série, voyez qui manque encore.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <h2 id="how">Installer Pacte sur Android</h2>
     <ol>
-      <li>Ouvrez le fichier téléchargé.</li>
-      <li>Android demande d'autoriser l'installation depuis votre navigateur : acceptez, puis touchez «&nbsp;Installer&nbsp;».</li>
-      <li id="back">Ouvrez Pacte et fixez votre objectif.</li>
+      <li><div><strong>Téléchargez l'application</strong>Environ 70 Mo, le Wi-Fi est préférable.<a class="button" href="pacte.apk" download="pacte.apk">Télécharger</a></div></li>
+      <li><div><strong>Ouvrez le fichier</strong>Android demande d'autoriser l'installation depuis votre navigateur. Acceptez, puis touchez « Installer ».</div></li>
+      <li><div><strong id="last">Fixez votre objectif</strong><span id="lastText">Vous pouvez commencer seul, sans compte.</span><a class="button" id="join" hidden>Ouvrir l'invitation dans Pacte</a></div></li>
     </ol>
-    <p>Cette version de test n'est pas encore sur le Play Store, Android vous le signalera. Installez-la seulement si vous connaissez la personne qui vous invite.</p>
-  </section>
-  <section id="open" hidden>
-    <h2>Rejoindre l'équipe</h2>
-    <a class="button quiet" id="join">Ouvrir l'invitation dans Pacte</a>
-    <p id="missing" hidden>Pacte n'est pas encore installé sur ce téléphone. Téléchargez-le d'abord, puis touchez de nouveau ce bouton.</p>
+    <p>Cette version de test n'est pas encore sur le Play Store, et Android vous le signalera. Installez-la seulement si vous connaissez la personne qui vous invite.</p>
   </section>
 </main>
-<script>
-  const $ = (id) => document.getElementById(id);
-  function show() {
-    const raw = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[^0-9A-Z]/g, '');
-    const code = raw.length === 8 ? raw : null;
-    $('invite').hidden = $('open').hidden = !code;
-    if (!code) return;
-    const bold = document.createElement('b');
-    bold.textContent = code.slice(4);
-    $('code').replaceChildren(code.slice(0, 4) + '-', bold);
-    $('title').textContent = 'Vous êtes invité dans un pacte';
-    $('back').textContent = "Une fois l'application installée, revenez sur cette page et ouvrez l'invitation ci-dessous.";
-    // Si l'application manque, Android revient ici avec « ?absente ».
-    const here = location.origin + location.pathname + '?absente#' + code;
-    $('join').href = 'intent://rejoindre?code=' + code + '#Intent;scheme=pacte;package=app.pacte.mobile;S.browser_fallback_url=' + encodeURIComponent(here) + ';end';
-  }
-  show();
-  addEventListener('hashchange', show);
-  $('missing').hidden = !location.search.includes('absente');
-  if (!/Android/i.test(navigator.userAgent)) {
-    $('other').hidden = false;
-    $('other').textContent = /iPhone|iPad|iPod/i.test(navigator.userAgent)
-      ? "Pacte n'existe que sur Android pour l'instant."
-      : 'Ouvrez ce lien sur un téléphone Android pour installer Pacte.';
-    $('install').hidden = $('open').hidden = true;
-  }
-</script>
+<footer><p>Pour rejoindre un pacte, il faut confirmer une adresse e-mail. Votre équipe voit votre prénom, votre progression et vos séries. Jamais d'images.</p></footer>
+<script src="page.js"></script>
 </body>
 </html>
